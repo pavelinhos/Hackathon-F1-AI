@@ -1,8 +1,7 @@
-# models/
+# Modelos por etapa
 
-Aquí van los **pesos de tu modelo final**: los mismos que generaron tu submission de Kaggle y que carga tu producto.
+**No están disponibles los tres checkpoints definitivos de la entrega.** Recuperarlos de la sesión original o regenerarlos con train/submission_notebook.ipynb.
 
-- Guarda solo los pesos, sin el estado del optimizador. Por ejemplo, en PyTorch: `torch.save(model.state_dict(), "models/modelo.pt")`.
-- Si aun así pasan de **100 MB** (el límite de GitHub), súbelos a Google Drive o Hugging Face, con acceso para cualquiera con el link, y pon el link en el README principal y aquí.
+En el paquete local se conservan seleccion/checkpoint_split_wind_seed{0,1,2}.pt, extraídos sin modificar del experimento; épocas 23/21/22, entrenamiento anterior al 1 junio. Incluyen normalización de selección y no sustituyen a los modelos finales. Su formato histórico no tiene la firma exigida para reutilizar checkpoints nuevos.
 
-Link a los pesos (solo si no están en esta carpeta): [pegar link]
+Una nueva ejecución guarda los finales en resultado_final/completo/modelos/submission_seed{0,1,2}.pt, con normalización y metadatos, sin optimizador. Binarios excluidos de Git; hashes en reproducibilidad.json.

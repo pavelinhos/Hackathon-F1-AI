@@ -1,0 +1,159 @@
+{
+  "baseline_commit": "7c82c1932b86c48adb83f204b83c9d64814ea827",
+  "history_rewritten": false,
+  "canonical_notebook": "train/submission_notebook.ipynb",
+  "removed_active_github": [
+    {
+      "path": "Untitled0.ipynb",
+      "blob_sha": "825f4c354ad0f76f28728e165d97f30e97d0c402",
+      "bytes": 914,
+      "recovery_url": "https://github.com/pavelinhos/Hackathon-F1-AI/blob/7c82c1932b86c48adb83f204b83c9d64814ea827/Untitled0.ipynb"
+    },
+    {
+      "path": "train/experimento_contexto_temporal.ipynb",
+      "blob_sha": "3a4071d117a3cdc812d950090076eb5b8195e707",
+      "bytes": 190679,
+      "recovery_url": "https://github.com/pavelinhos/Hackathon-F1-AI/blob/7c82c1932b86c48adb83f204b83c9d64814ea827/train/experimento_contexto_temporal.ipynb"
+    },
+    {
+      "path": "train/experimento_contexto_temporal_semillas.ipynb",
+      "blob_sha": "bf2b9e293c7a59abc2e8970543903c208009d64b",
+      "bytes": 208494,
+      "recovery_url": "https://github.com/pavelinhos/Hackathon-F1-AI/blob/7c82c1932b86c48adb83f204b83c9d64814ea827/train/experimento_contexto_temporal_semillas.ipynb"
+    },
+    {
+      "path": "train/experimento_decoder_viento.ipynb",
+      "blob_sha": "ab44323c993aeb80fac5fb4f6cae345d4ed79384",
+      "bytes": 404344,
+      "recovery_url": "https://github.com/pavelinhos/Hackathon-F1-AI/blob/7c82c1932b86c48adb83f204b83c9d64814ea827/train/experimento_decoder_viento.ipynb"
+    },
+    {
+      "path": "train/experimento_ensamble_baselines.ipynb",
+      "blob_sha": "3b36bb50a9a906563b9acbe11f4e2f5853feb413",
+      "bytes": 189961,
+      "recovery_url": "https://github.com/pavelinhos/Hackathon-F1-AI/blob/7c82c1932b86c48adb83f204b83c9d64814ea827/train/experimento_ensamble_baselines.ipynb"
+    },
+    {
+      "path": "train/experimento_error_viento.ipynb",
+      "blob_sha": "bcdfc847faa0fca110c9e9aea7ed6223117105ba",
+      "bytes": 401026,
+      "recovery_url": "https://github.com/pavelinhos/Hackathon-F1-AI/blob/7c82c1932b86c48adb83f204b83c9d64814ea827/train/experimento_error_viento.ipynb"
+    },
+    {
+      "path": "train/experimento_viento_intenso.ipynb",
+      "blob_sha": "a64b7b23bf94663acb93ba951be6f4635b2b4311",
+      "bytes": 370740,
+      "recovery_url": "https://github.com/pavelinhos/Hackathon-F1-AI/blob/7c82c1932b86c48adb83f204b83c9d64814ea827/train/experimento_viento_intenso.ipynb"
+    },
+    {
+      "path": "train/notebook_final_submission.ipynb",
+      "blob_sha": "46c3dbe270caa9f253e2bb6ae666792be04c96f9",
+      "bytes": 48896,
+      "recovery_url": "https://github.com/pavelinhos/Hackathon-F1-AI/blob/7c82c1932b86c48adb83f204b83c9d64814ea827/train/notebook_final_submission.ipynb"
+    },
+    {
+      "path": "train/starter_notebook.ipynb",
+      "blob_sha": "1330e21ed6dba9a772528937757b25d837d80ff8",
+      "bytes": 115119,
+      "recovery_url": "https://github.com/pavelinhos/Hackathon-F1-AI/blob/7c82c1932b86c48adb83f204b83c9d64814ea827/train/starter_notebook.ipynb"
+    }
+  ],
+  "removed_local": [
+    {
+      "path": "hackathon-ia-pucp-2026.zip",
+      "bytes": 118331939,
+      "sha256": "b40b75399383048d642c8605f1f321e64c411168c25c8b1f3905fbb582f22121"
+    },
+    {
+      "path": "data/20261202_221126_543237.zip",
+      "bytes": 41165577,
+      "sha256": "7903f87178e35982bbdf72321c154e7d96466f97282bc1e50677d67781a11566"
+    },
+    {
+      "path": "data/viento_intenso_pred_seed0_baseline.npz",
+      "bytes": 4341168,
+      "sha256": "54e9e860cd224e7350cb5e3e172532cced17b941139011f276e4e7f13a587d4e"
+    },
+    {
+      "path": "data/viento_intenso_pred_seed1_baseline.npz",
+      "bytes": 4343723,
+      "sha256": "22fb6625ffeed1485b4fd7830bff8905653fb5ea2e79614f1cca4fae09de48ec"
+    },
+    {
+      "path": "data/viento_intenso_pred_seed2_baseline.npz",
+      "bytes": 4342527,
+      "sha256": "8b10c683147cc9aec133afab8bbbba344d8e5e405c35118e71b40bc6e4e2bc0f"
+    },
+    {
+      "path": "train/experimento_decoder_viento.ipynb",
+      "bytes": 48145,
+      "sha256": "c39b4d52aa4b8766654b6b205dec7e4d457c7ccbb2eb93262def94ab9fb9b8dc"
+    },
+    {
+      "path": "train/experimento_ensamble_baselines.ipynb",
+      "bytes": 21211,
+      "sha256": "cdfad387706dd93413509e063c544da3d162bd16947f65b3255f7693b8061254"
+    },
+    {
+      "path": "train/notebook_final_submission.ipynb",
+      "bytes": 48889,
+      "sha256": "e79385bd87912a04601c6ce939ceff50c5dc41a9af67808a6515b4fb3d5f6ee8"
+    }
+  ],
+  "moved_local": [
+    {
+      "source": "articulo-main.pdf",
+      "target": "docs/referencias/articulo-main.pdf",
+      "bytes": 4878942,
+      "sha256": "26ac55ae787eb669ce06b6ebb8242e10dc1a32d52a87798a18172049f17d5857"
+    },
+    {
+      "source": "Guia_Participante_Hackathon_IA_PUCP_2026.pdf",
+      "target": "docs/referencias/Guia_Participante_Hackathon_IA_PUCP_2026.pdf",
+      "bytes": 1326880,
+      "sha256": "f97838baaed98b72d180b2040006cd75a8dc5be9d4278c185a8d9cf55318de28"
+    },
+    {
+      "source": "Hackathon IA PUCP — El reto.pdf",
+      "target": "docs/referencias/Hackathon IA PUCP — El reto.pdf",
+      "bytes": 2264155,
+      "sha256": "d4af6a7ced088571b64ff903aca1108a0a09c649357b4ff3b1a044e47984e3ad"
+    },
+    {
+      "source": "data/submission.csv",
+      "target": "results/submission.csv",
+      "bytes": 29252117,
+      "sha256": "f2782bf269945888f1d9d3949e615a83809b2ad754be68c7a1584864c2ce601f"
+    }
+  ],
+  "official_archive_duplicates_verified": {
+    "sample_submission.csv": true,
+    "static.npz": true,
+    "test.npz": true,
+    "train.npz": true
+  },
+  "retained_checkpoints": [
+    {
+      "path": "models/seleccion/checkpoint_split_wind_seed0.pt",
+      "bytes": 1522944,
+      "sha256": "8d072edde180dc8b2ceed0d08291f2cf884fc71b9d52f1f9e6fb25cbea84bc97",
+      "stage": "selection_before_20240601"
+    },
+    {
+      "path": "models/seleccion/checkpoint_split_wind_seed1.pt",
+      "bytes": 1522944,
+      "sha256": "785e94528e06f86ac3880562c163c200d18b3b1e26418d7269102f6a852c82c2",
+      "stage": "selection_before_20240601"
+    },
+    {
+      "path": "models/seleccion/checkpoint_split_wind_seed2.pt",
+      "bytes": 1522944,
+      "sha256": "49cada8bf96f9fe2f79a956d4f2e322eb23674a29b8ffaa7d5bd71f863bcd1df",
+      "stage": "selection_before_20240601"
+    }
+  ],
+  "retained_note": "Los tres checkpoints disponibles son de seleccion, no de todo train. Se conservan los unicos pesos disponibles.",
+  "final_checkpoints_available": false,
+  "submission_score_file_link_verified": false,
+  "reason": "Un unico flujo; conservar evidencia pequena; retirar predicciones intermedias y copias de entradas."
+}

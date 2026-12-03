@@ -1,20 +1,26 @@
-# Data de la competencia (se baja de Kaggle, no se sube a GitHub)
+# Datos, entregas y respaldos locales
 data/*
 !data/README.md
 *.npz
+*.pt
+*.pth
 *.csv
+!results/seleccion/*.csv
+*.zip
+docs/referencias/*.pdf
+resultado_final/
+outputs/
+dist/
 
-# Caché del GFS y salidas del producto
+# Python y producto
 gfs_cache.npz
 salidas/
-
-# Python
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .venv/
 venv/
 
-# Claves y entorno
+# Credenciales
 .env
 kaggle.json

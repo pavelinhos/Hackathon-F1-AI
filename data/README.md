@@ -1,20 +1,5 @@
-# data/
+# Datos oficiales
 
-Aquí va la data de la competencia. **No se sube a GitHub** (está en el `.gitignore`).
+Solo train.npz, test.npz, static.npz y sample_submission.csv. Binarios excluidos de Git y disponibles en el paquete completo o en la competencia hackathon-ia-pucp-2026 de Kaggle.
 
-Bájala de la pestaña *Data* de la competencia en Kaggle o con la API, desde la raíz del repositorio:
-
-```bash
-kaggle competitions download -c hackathon-ia-pucp-2026
-unzip hackathon-ia-pucp-2026.zip -d data/
-```
-
-Debe quedar así:
-
-```text
-data/
-├── train.npz
-├── test.npz
-├── static.npz
-└── sample_submission.csv
-```
+Verificar desde la raíz: `python tools/verificar_proyecto.py --modo datos`. Hashes en reproducibilidad.json. El CSV de entrega se guarda en results/, no aquí. No usar Open-Meteo para entrenar o entregar.

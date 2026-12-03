@@ -1,41 +1,31 @@
-# Reporte del producto · [Nombre del equipo]
+# Reporte del proyecto · F1-AI
 
-> **Plantilla.** Copia este archivo a la raíz del repositorio de tu equipo y responde cada sección. Sé breve y concreto: 1 a 2 párrafos por pregunta, con números donde puedas. El jurado lo lee durante la preselección.
+Estado: modelado consolidado; definición e integración del producto pendientes.
 
-**Integrantes:** [Nombre 1], [Nombre 2], [Nombre 3], [Nombre 4]
-**Producto:** [link al aplicativo o "se ejecuta en local, ver README"]
-**Video pitch:** [link]
+## 1. Modelo
 
----
+Ensamble de tres CNN con historia de tres horas, relieve y decoder separado RH/T y U/V, 143596 parámetros cada una. MSE de anomalías normalizadas. Semillas 0/1/2, épocas 23/21/22 y pesos 1/3.
 
-## 1. ¿Qué modelo o arquitectura usaron?
+Selección 1–15 junio cada tres horas: 0.3873901443. Kaggle reportado por captura: 0.46409. Son periodos distintos. No hay un manifiesto final que vincule el CSV local a la captura, ni checkpoints disponibles del entrenamiento con todo train.
 
-Describe tu modelo de downscaling: arquitectura (por ejemplo, CNN, U-Net, ConvLSTM, transformer), qué entradas usa (horas del GFS, relieve, variables extra creadas a partir de la data oficial), la función de pérdida y cómo validaste (qué corte temporal).
+## 2. Usuario y problema
 
-| | |
-|---|---|
-| Arquitectura | |
-| Parámetros / tamaño de los pesos | |
-| Score en el leaderboard público | |
-| Score en tu validación local | |
-| Tiempo de inferencia (24 horas de pronóstico) y hardware | |
+Pendiente de definición con el equipo. El ejemplo original ilustra heladas, pero no se ha confirmado como producto elegido.
 
-## 2. ¿Para quién es y qué problema le resuelve?
+## 3. Propuesta de valor
 
-¿Quién es tu usuario concreto (agricultor, guía de montaña, municipalidad…)? ¿Qué decisión/accion/etc toma hoy sin buena información y qué decide/toma/etc distinto con tu producto?
+Pendiente. No se atribuyen beneficios económicos o reducción de riesgo no medidos.
 
-## 3. ¿Cuál es la propuesta de valor del producto?
+## 4. Diferenciación
 
-En una o dos frases: qué gana el usuario al usar tu producto. Si puedes, cuantifícalo (tiempo, dinero, riesgo evitado, alcance).
+Pendiente de validar con usuarios. Un mejor score no demuestra por sí solo diferenciación de producto.
 
-## 4. ¿Por qué tu producto es diferente a algo usual?
+## 5. Uso de predicciones
 
-¿Qué lo distingue de una app de clima común o de un mapa con el pronóstico? ¿Qué hace que el usuario lo prefiera?
+Flujo GFS → mapas RH/T/U/V consolidado. App conserva un modelo de interpolación de relleno; falta cargar los tres modelos finales y su normalización.
 
-## 5. ¿Cómo usa el producto la salida de tu modelo?
+## 6. Limitaciones
 
-Explica el flujo de punta a punta: de dónde sale el GFS, cómo pasa por tu modelo y qué hace el producto con los mapas de 3 km. Si agregaste otras herramientas alrededor (LLM, traducción, alertas, otras fuentes de datos), di qué aporta cada una.
+Subestimación de rapidez intensa, evaluación ya consultada y trazabilidad final incompleta. Recuperar/regenerar pesos finales, validar otro periodo e integrar el producto.
 
-## 6. Limitaciones y próximos pasos
-
-¿Dónde falla o es menos confiable tu modelo o tu producto (zonas, variables, horas)? ¿Que podrías agregarle al producto? ¿Qué harían con más tiempo?
+Integrantes, enlaces de producto/video y tiempo de inferencia: pendientes. No se inventan datos para completar el reporte.

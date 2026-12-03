@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "repository": "pavelinhos/Hackathon-F1-AI",
+  "source_commit": "7c82c1932b86c48adb83f204b83c9d64814ea827",
+  "entrypoint": "train/submission_notebook.ipynb",
+  "reproduction_scope": "procedure_retraining_not_bitwise_original_submission",
+  "final_model_checkpoints_available": false,
+  "available_model_stage": "selection_before_20240601",
+  "reported_kaggle_score": 0.46409,
+  "score_file_link_verified": false,
+  "files": [
+    {
+      "path": "train/submission_notebook.ipynb",
+      "group": "codigo",
+      "bytes": 49645,
+      "sha256": "afbfb75004622c3236a1f8e7767ca858e09383d2b99e85418d57ab1c5d0822a1"
+    },
+    {
+      "path": "docs/README_plantilla_original.md",
+      "group": "codigo",
+      "bytes": 7759,
+      "sha256": "92ba4316e7d917e53196fa4572b48860438381dccec3f6d6192ccc2ed509aebf"
+    },
+    {
+      "path": "README.md",
+      "group": "codigo",
+      "bytes": 6371,
+      "sha256": "1cb124facbcfd480d708a16a985e6ea8e05d7754b885325e03d3f3b34c32a30f"
+    },
+    {
+      "path": "CONTEXTO.md",
+      "group": "codigo",
+      "bytes": 6869,
+      "sha256": "550bb5de625f6bf5524063cdfc3a61654563b25f91a2d768bfd00c1a459c7a5f"
+    },
+    {
+      "path": "docs/EXPERIMENTOS.md",
+      "group": "codigo",
+      "bytes": 2775,
+      "sha256": "ffe7014f1ab05cec3aa791cadfe3dac29d2c72fd7bf9ee5902cb3c130529474f"
+    },
+    {
+      "path": "REPORTE_PRODUCTO.md",
+      "group": "codigo",
+      "bytes": 1465,
+      "sha256": "d5bde92984789e9da6cef6a435ecd4fe5d3b50b6151338a9c36796f1f39ce737"
+    },
+    {
+      "path": "data/README.md",
+      "group": "codigo",
+      "bytes": 405,
+      "sha256": "792c3e31a88bbda99bf048041b31e353a662aed8ca5279bfc83303ec295678e3"
+    },
+    {
+      "path": "models/README.md",
+      "group": "codigo",
+      "bytes": 734,
+      "sha256": "4fc90bf2049087c5af03cc15643c4ee3ff0400f241612c5b80f4760c9905ce3b"
+    },
+    {
+      "path": "results/README.md",
+      "group": "codigo",
+      "bytes": 542,
+      "sha256": "136c3756e134bcbcf37d0611cee1cbf38021c0ccd7885422ba54b01e584d22fa"
+    },
+    {
+      "path": "requirements.txt",
+      "group": "codigo",
+      "bytes": 202,
+      "sha256": "c38d64d06c8c82a09575454ace570d86f88f11923fdd3f106797f30bddc2b85f"
+    },
+    {
+      "path": ".gitignore",
+      "group": "codigo",
+      "bytes": 299,
+      "sha256": "e1ce5a36c1aeee58de747e45a5f3f2484e8f94bbc8946b255121d262b2a3d8ea"
+    },
+    {
+      "path": "docs/referencias/README.md",
+      "group": "codigo",
+      "bytes": 333,
+      "sha256": "1ece5e81933a7eea40f1387a178be9fb675b0cc0dd159f75e6c6fe0a24f5970d"
+    },
+    {
+      "path": "app/README.md",
+      "group": "codigo",
+      "bytes": 320,
+      "sha256": "303d82832c4350ee34d07160009ae61348a19c62ebe858d533ad237e72e58b73"
+    },
+    {
+      "path": "app/ejemplo_producto.py",
+      "group": "codigo",
+      "bytes": 7518,
+      "sha256": "c03c495b6d9f40b9f1eda0ad81ef27ac03c96316869b1bde840472a26fa545e9"
+    },
+    {
+      "path": "app/gfs_forecast.py",
+      "group": "codigo",
+      "bytes": 6414,
+      "sha256": "de39cd76bb9d87bd4b1afb05ca49ee6d97d3b4770638bafe65650a69728aa097"
+    },
+    {
+      "path": "tools/verificar_proyecto.py",
+      "group": "codigo",
+      "bytes": 8423,
+      "sha256": "c02760898813f684a175c919e2581e70856f691fe570f66c5abdf9a85a6f4856"
+    },
+    {
+      "path": "tools/empaquetar.py",
+      "group": "codigo",
+      "bytes": 2102,
+      "sha256": "ed9d6af0cc8e0ac5341371451e6a42e1f574eff85007349f6fe85fcb660dc1f7"
+    },
+    {
+      "path": "results/seleccion/resultados.csv",
+      "group": "codigo",
+      "bytes": 2475,
+      "sha256": "10b5308d804359b765ea6bbe35412ee3060aa37352b38acee4eaaf7fa5025ab9"
+    },
+    {
+      "path": "results/seleccion/comparacion_emparejada.csv",
+      "group": "codigo",
+      "bytes": 1156,
+      "sha256": "6d99939ddcb37735867e48c2f207561559fe50e6e3ee13f731b5c5091b1d21a5"
+    },
+    {
+      "path": "results/seleccion/viento_por_banda.csv",
+      "group": "codigo",
+      "bytes": 5037,
+      "sha256": "3374f8f1abb43ab5b785943ce9b73af9f3c74cd8cf8c623a4869b8bf6849ca8a"
+    },
+    {
+      "path": "results/seleccion/comparacion_diaria_ensambles.csv",
+      "group": "codigo",
+      "bytes": 1087,
+      "sha256": "ec705fc3dd8eb3e4577e9f0618ede4dcd1928d747dd0ed35806229c4ec5fc440"
+    },
+    {
+      "path": "results/seleccion/manifiesto.json",
+      "group": "codigo",
+      "bytes": 3199,
+      "sha256": "e87ef4fc1e548c0528c56b350b3aff0847209a694baf49b160fd985d012435b5"
+    },
+    {
+      "path": "results/registro_submission.json",
+      "group": "codigo",
+      "bytes": 1312,
+      "sha256": "ea7768aabe8d8fe23c6119c7c6eb6a0918faf23494d460a68689ee8f3d29357a"
+    },
+    {
+      "path": "docs/LIMPIEZA.json",
+      "group": "codigo",
+      "bytes": 6514,
+      "sha256": "56c958081453d0a24db8c8c0155a0e205852fd4304b2d6e617db90c5c3d9c7ea"
+    },
+    {
+      "path": ".gitattributes",
+      "group": "codigo",
+      "bytes": 78,
+      "sha256": "7991ebdbbf55719a8dc8bcaab75b6c898ed1590e5950eaee1689b41edc3d714a"
+    },
+    {
+      "path": "data/train.npz",
+      "group": "datos",
+      "bytes": 109597845,
+      "sha256": "f5120b7a7cf5661e8e4143a726f2d22d13905d11d878afb60c8ff5cd02444844"
+    },
+    {
+      "path": "data/test.npz",
+      "group": "datos",
+      "bytes": 1367964,
+      "sha256": "97894492e5caae72e45b09f0d4d8bd87e03c12e5029f33d276b353870aa5c0bd"
+    },
+    {
+      "path": "data/static.npz",
+      "group": "datos",
+      "bytes": 10216,
+      "sha256": "0e181ff372a9a33fdbbcede81da6ddd2da8208f15b94594d78d3f10464852165"
+    },
+    {
+      "path": "data/sample_submission.csv",
+      "group": "datos",
+      "bytes": 26347410,
+      "sha256": "507d20c815b09f253b43696dc611312355672f1552d2b313e940b32f7f0ca6a7"
+    },
+    {
+      "path": "results/submission.csv",
+      "group": "evidencia",
+      "bytes": 29252117,
+      "sha256": "f2782bf269945888f1d9d3949e615a83809b2ad754be68c7a1584864c2ce601f"
+    },
+    {
+      "path": "models/seleccion/checkpoint_split_wind_seed0.pt",
+      "group": "pesos_seleccion",
+      "bytes": 1522944,
+      "sha256": "8d072edde180dc8b2ceed0d08291f2cf884fc71b9d52f1f9e6fb25cbea84bc97"
+    },
+    {
+      "path": "models/seleccion/checkpoint_split_wind_seed1.pt",
+      "group": "pesos_seleccion",
+      "bytes": 1522944,
+      "sha256": "785e94528e06f86ac3880562c163c200d18b3b1e26418d7269102f6a852c82c2"
+    },
+    {
+      "path": "models/seleccion/checkpoint_split_wind_seed2.pt",
+      "group": "pesos_seleccion",
+      "bytes": 1522944,
+      "sha256": "49cada8bf96f9fe2f79a956d4f2e322eb23674a29b8ffaa7d5bd71f863bcd1df"
+    },
+    {
+      "path": "docs/referencias/articulo-main.pdf",
+      "group": "referencia",
+      "bytes": 4878942,
+      "sha256": "26ac55ae787eb669ce06b6ebb8242e10dc1a32d52a87798a18172049f17d5857"
+    },
+    {
+      "path": "docs/referencias/Guia_Participante_Hackathon_IA_PUCP_2026.pdf",
+      "group": "referencia",
+      "bytes": 1326880,
+      "sha256": "f97838baaed98b72d180b2040006cd75a8dc5be9d4278c185a8d9cf55318de28"
+    },
+    {
+      "path": "docs/referencias/Hackathon IA PUCP — El reto.pdf",
+      "group": "referencia",
+      "bytes": 2264155,
+      "sha256": "d4af6a7ced088571b64ff903aca1108a0a09c649357b4ff3b1a044e47984e3ad"
+    }
+  ]
+}
