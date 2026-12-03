@@ -52,7 +52,7 @@ Tablas precisas: `results/seleccion/`. Evidencia original ejecutada: commit `7c8
 
 ## Disponibilidad y trazabilidad
 
-El CSV local conservado es `data/submission.csv`, SHA256 `f2782bf269945888f1d9d3949e615a83809b2ad754be68c7a1584864c2ce601f`. Su formato se verifica. **No existe manifiesto final que vincule ese hash al score 0.46409.**
+El CSV local conservado es `results/submission.csv`, SHA256 `f2782bf269945888f1d9d3949e615a83809b2ad754be68c7a1584864c2ce601f`. Su formato se verifica. **No existe manifiesto final que vincule ese hash al score 0.46409.**
 
 Los tres checkpoints existentes son de selección, antes del 1 junio, conservados en `models/seleccion/` del paquete completo. No son los modelos finales entrenados con todo train. Los checkpoints finales faltan. El notebook final de GitHub no tiene salidas de entrenamiento.
 

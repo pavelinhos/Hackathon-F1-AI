@@ -8,7 +8,7 @@ Proyecto consolidado de downscaling GFS (17×13) → WRF (70×35) para RH (%), T
 
 - Selección local: **0.3873901443**, ensamble de decoder separado, 1–15 junio.
 - Kaggle: **0.46409**, puesto mostrado 56, reportados por el usuario mediante captura; no es una consulta actual.
-- El CSV local se conserva en `data/submission.csv`, con hash y límites de procedencia en [results/registro_submission.json](results/registro_submission.json). No hay un manifiesto final que vincule verificablemente ese CSV al score de la captura.
+- El CSV local se conserva en `results/submission.csv`, con hash y límites de procedencia en [results/registro_submission.json](results/registro_submission.json). No hay un manifiesto final que vincule verificablemente ese CSV al score de la captura.
 - **No están disponibles los tres checkpoints finales entrenados con todo train.** Los tres conservados en el paquete local son de selección (antes del 1 junio), identificados en `models/seleccion/`.
 - Puede reproducirse el procedimiento y reentrenarse. Sin los pesos y el entorno finales originales no se garantiza reconstruir exactamente el mismo CSV.
 - El notebook final en GitHub está limpio y sin salidas de ejecución. Los resultados históricos no se presentan como resultados nuevos.
@@ -17,8 +17,8 @@ Proyecto consolidado de downscaling GFS (17×13) → WRF (70×35) para RH (%), T
 
 ```text
 train/submission_notebook.ipynb   único notebook de entrenamiento y entrega
-data/                           cuatro entradas oficiales y CSV conservado; excluidos de Git
-results/                        registro del CSV y tablas pequeñas de selección
+data/                           cuatro entradas oficiales, excluidas de Git
+results/                        CSV local, registro y tablas pequeñas de selección
 models/                         documentación; pesos de selección en paquete local
 CONTEXTO.md                     contexto para otra instancia de IA
 docs/EXPERIMENTOS.md             resultados, decisiones y pendientes
