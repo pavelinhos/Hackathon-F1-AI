@@ -1,0 +1,94 @@
+{
+  "reason": "Deletion was broader than preserving all original experimental evidence; useful notebooks restored.",
+  "original_history_commit": "7c82c1932b86c48adb83f204b83c9d64814ea827",
+  "restored_notebooks": [
+    {
+      "path": "train/starter_notebook.ipynb",
+      "status": "versioned_notebook_restored_with_outputs",
+      "source_blob_sha": "1330e21ed6dba9a772528937757b25d837d80ff8",
+      "byte_identical_to_history": true
+    },
+    {
+      "path": "train/experimento_contexto_temporal.ipynb",
+      "status": "versioned_notebook_restored_with_outputs",
+      "source_blob_sha": "3a4071d117a3cdc812d950090076eb5b8195e707",
+      "byte_identical_to_history": true
+    },
+    {
+      "path": "train/experimento_contexto_temporal_semillas.ipynb",
+      "status": "versioned_notebook_restored_with_outputs",
+      "source_blob_sha": "bf2b9e293c7a59abc2e8970543903c208009d64b",
+      "byte_identical_to_history": true
+    },
+    {
+      "path": "train/experimento_error_viento.ipynb",
+      "status": "versioned_notebook_restored_with_outputs",
+      "source_blob_sha": "bcdfc847faa0fca110c9e9aea7ed6223117105ba",
+      "byte_identical_to_history": true
+    },
+    {
+      "path": "train/experimento_viento_intenso.ipynb",
+      "status": "versioned_notebook_restored_with_outputs",
+      "source_blob_sha": "a64b7b23bf94663acb93ba951be6f4635b2b4311",
+      "byte_identical_to_history": true
+    },
+    {
+      "path": "train/experimento_ensamble_baselines.ipynb",
+      "status": "versioned_notebook_restored_with_outputs",
+      "source_blob_sha": "3b36bb50a9a906563b9acbe11f4e2f5853feb413",
+      "byte_identical_to_history": true
+    },
+    {
+      "path": "train/experimento_decoder_viento.ipynb",
+      "status": "versioned_notebook_restored_with_outputs",
+      "source_blob_sha": "ab44323c993aeb80fac5fb4f6cae345d4ed79384",
+      "byte_identical_to_history": true
+    },
+    {
+      "path": "train/notebook_final_submission.ipynb",
+      "status": "versioned_notebook_restored_with_outputs",
+      "source_blob_sha": "46c3dbe270caa9f253e2bb6ae666792be04c96f9",
+      "byte_identical_to_history": true
+    }
+  ],
+  "preserved": [
+    "data/train.npz",
+    "data/test.npz",
+    "data/static.npz",
+    "data/sample_submission.csv",
+    "results/submission.csv",
+    "models/seleccion/checkpoint_split_wind_seed0.pt",
+    "models/seleccion/checkpoint_split_wind_seed1.pt",
+    "models/seleccion/checkpoint_split_wind_seed2.pt"
+  ],
+  "not_recovered": [
+    "data/viento_intenso_pred_seed0_baseline.npz",
+    "data/viento_intenso_pred_seed1_baseline.npz",
+    "data/viento_intenso_pred_seed2_baseline.npz"
+  ],
+  "experimental_archive": {
+    "path": "data/20261202_221126_543237.zip",
+    "status": "partially_preserved_before_deletion",
+    "preserved": "Three selection checkpoints and five summary files; original archive not recovered",
+    "missing": "Original per-member prediction NPZs, ensemble NPZs, some other outputs not copied before archive deletion"
+  },
+  "official_archive": {
+    "status": "redundant_container_deleted",
+    "all_four_original_extracted_files_preserved": true
+  },
+  "final_checkpoints": {
+    "status": "not_present_in_pre_cleanup_inventory",
+    "found_in_deleted_file_list": false,
+    "available_now": false
+  },
+  "recovery_search": {
+    "local_project": true,
+    "portable_archive": true,
+    "github_history": true,
+    "library_filename_search": "no_matches",
+    "drive_filename_search": "no_matches"
+  },
+  "limits": "No recovered NPZs or retrained models are claimed as original files. Notebook restoration does not recreate missing prediction bytes.",
+  "additional_csv_preserved": "data/submissionv3.csv",
+  "policy": "Keep unique models, original predictions and experimental evidence; archive before any future cleanup."
+}

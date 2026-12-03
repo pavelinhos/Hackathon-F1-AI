@@ -155,5 +155,24 @@
   "retained_note": "Los tres checkpoints disponibles son de seleccion, no de todo train. Se conservan los unicos pesos disponibles.",
   "final_checkpoints_available": false,
   "submission_score_file_link_verified": false,
-  "reason": "Un unico flujo; conservar evidencia pequena; retirar predicciones intermedias y copias de entradas."
+  "reason": "Un unico flujo; conservar evidencia pequena; retirar predicciones intermedias y copias de entradas.",
+  "correction": {
+    "report": "docs/RECUPERACION.json",
+    "restored_active_github": [
+      "train/starter_notebook.ipynb",
+      "train/experimento_contexto_temporal.ipynb",
+      "train/experimento_contexto_temporal_semillas.ipynb",
+      "train/experimento_error_viento.ipynb",
+      "train/experimento_viento_intenso.ipynb",
+      "train/experimento_ensamble_baselines.ipynb",
+      "train/experimento_decoder_viento.ipynb",
+      "train/notebook_final_submission.ipynb"
+    ],
+    "unrecovered_original_prediction_files": [
+      "data/viento_intenso_pred_seed0_baseline.npz",
+      "data/viento_intenso_pred_seed1_baseline.npz",
+      "data/viento_intenso_pred_seed2_baseline.npz"
+    ],
+    "further_deletions_performed": false
+  }
 }

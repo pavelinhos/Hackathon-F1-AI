@@ -24,20 +24,20 @@
     {
       "path": "README.md",
       "group": "codigo",
-      "bytes": 6371,
-      "sha256": "1cb124facbcfd480d708a16a985e6ea8e05d7754b885325e03d3f3b34c32a30f"
+      "bytes": 6991,
+      "sha256": "067204ef30b94f0f265cf6fb38249145ae4d574ae5b782c52151515312a2c168"
     },
     {
       "path": "CONTEXTO.md",
       "group": "codigo",
-      "bytes": 6869,
-      "sha256": "550bb5de625f6bf5524063cdfc3a61654563b25f91a2d768bfd00c1a459c7a5f"
+      "bytes": 7395,
+      "sha256": "61bb4d7a5da3f8ea9561e69eda67f8e9e4956f1fc4461524b5280cb342205f25"
     },
     {
       "path": "docs/EXPERIMENTOS.md",
       "group": "codigo",
-      "bytes": 2775,
-      "sha256": "ffe7014f1ab05cec3aa791cadfe3dac29d2c72fd7bf9ee5902cb3c130529474f"
+      "bytes": 3071,
+      "sha256": "0eef9f6b56b908c3ea2be3c9da3f4535a21197ed4533b1e7f3a3076b9b57d991"
     },
     {
       "path": "REPORTE_PRODUCTO.md",
@@ -150,8 +150,8 @@
     {
       "path": "docs/LIMPIEZA.json",
       "group": "codigo",
-      "bytes": 6514,
-      "sha256": "56c958081453d0a24db8c8c0155a0e205852fd4304b2d6e617db90c5c3d9c7ea"
+      "bytes": 7258,
+      "sha256": "9e64b156917d8107a3863b4802e7541d9ec9661dce6ce685af6125e649108ca1"
     },
     {
       "path": ".gitattributes",
@@ -224,6 +224,68 @@
       "group": "referencia",
       "bytes": 2264155,
       "sha256": "d4af6a7ced088571b64ff903aca1108a0a09c649357b4ff3b1a044e47984e3ad"
+    },
+    {
+      "path": "train/starter_notebook.ipynb",
+      "group": "codigo",
+      "bytes": 115119,
+      "sha256": "40b7297097f697ac757ae2c4448b8d62a874cfc8d4b31e28d56a2fb96d565f04"
+    },
+    {
+      "path": "train/experimento_contexto_temporal.ipynb",
+      "group": "codigo",
+      "bytes": 190679,
+      "sha256": "2046c4526d5eff0f371803951ffbef18612eb8cc1a1d330b72d85a57536adb7c"
+    },
+    {
+      "path": "train/experimento_contexto_temporal_semillas.ipynb",
+      "group": "codigo",
+      "bytes": 208494,
+      "sha256": "eabe3f5fed3744cb9d014fa718c954874604e9e5f9f68345615b6a1054abed7d"
+    },
+    {
+      "path": "train/experimento_error_viento.ipynb",
+      "group": "codigo",
+      "bytes": 401026,
+      "sha256": "e1b0d993dde1c7ae1de1d67f8810d157029e028fda9c1faa68723824b8700935"
+    },
+    {
+      "path": "train/experimento_viento_intenso.ipynb",
+      "group": "codigo",
+      "bytes": 370740,
+      "sha256": "fa73fcd8da3efd63d9561ef4b3fb900d513266053e88e582a9464c16b498a41d"
+    },
+    {
+      "path": "train/experimento_ensamble_baselines.ipynb",
+      "group": "codigo",
+      "bytes": 189961,
+      "sha256": "ee1ddbe032b7491b93a98a023cd8b0c7b45e9151aec51712a7af3b7e7194bc7a"
+    },
+    {
+      "path": "train/experimento_decoder_viento.ipynb",
+      "group": "codigo",
+      "bytes": 404344,
+      "sha256": "cba324e23bedef81c8a420024f263b4439c10c1953849577451590140167f0a5"
+    },
+    {
+      "path": "train/notebook_final_submission.ipynb",
+      "group": "codigo",
+      "bytes": 48896,
+      "sha256": "19b1141b60c881edcd954d177596315acf78744d36e08935fcfba0a21ad71f38"
+    },
+    {
+      "path": "docs/RECUPERACION.json",
+      "group": "codigo",
+      "bytes": 3788,
+      "sha256": "e4d784490f4e8f014da92f59fa37ba950208779636126c9427085096d3cc517d"
+    },
+    {
+      "path": "data/submissionv3.csv",
+      "group": "evidencia",
+      "bytes": 29252117,
+      "sha256": "a2ab46a440250d85bb4c6fcf475309e0c3e21979c14d87ad3a6626728d14b2e5"
     }
-  ]
+  ],
+  "historical_notebooks_restored": true,
+  "original_baseline_predictions_recovered": false
 }

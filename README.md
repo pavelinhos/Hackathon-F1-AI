@@ -1,6 +1,6 @@
 # F1-AI · Hackathon IA PUCP 2026
 
-Proyecto consolidado de downscaling GFS (17×13) → WRF (70×35) para RH (%), T (K), U y V (m/s). Único notebook operativo: [train/submission_notebook.ipynb](train/submission_notebook.ipynb).
+Proyecto consolidado de downscaling GFS (17×13) → WRF (70×35) para RH (%), T (K), U y V (m/s). Notebook principal: [train/submission_notebook.ipynb](train/submission_notebook.ipynb).
 
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pavelinhos/Hackathon-F1-AI/blob/main/train/submission_notebook.ipynb)
 
@@ -16,7 +16,7 @@ Proyecto consolidado de downscaling GFS (17×13) → WRF (70×35) para RH (%), T
 ## Estructura
 
 ```text
-train/submission_notebook.ipynb   único notebook de entrenamiento y entrega
+train/submission_notebook.ipynb   notebook principal de entrenamiento y entrega
 data/                           cuatro entradas oficiales, excluidas de Git
 results/                        CSV local, registro y tablas pequeñas de selección
 models/                         documentación; pesos de selección en paquete local
@@ -94,4 +94,8 @@ Revisar el error por hora antes de otra arquitectura: en el diagnóstico histór
 
 ## Historial
 
-La limpieza no reescribe el historial. Los notebooks anteriores están en [este commit](https://github.com/pavelinhos/Hackathon-F1-AI/tree/7c82c1932b86c48adb83f204b83c9d64814ea827). Lee [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md) y, para iniciar otra conversación, [CONTEXTO.md](CONTEXTO.md).
+La limpieza no reescribe el historial. Los ocho notebooks útiles se restauraron en train/ con sus resultados; la versión previa completa también está en [este commit](https://github.com/pavelinhos/Hackathon-F1-AI/tree/7c82c1932b86c48adb83f204b83c9d64814ea827). Lee [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md) y, para iniciar otra conversación, [CONTEXTO.md](CONTEXTO.md).
+
+## Rectificacion de la limpieza
+
+Se restauraron los ocho notebooks utiles desde GitHub, incluidas sus salidas de ejecucion. Se mantienen los datos, CSV y tres checkpoints de seleccion. La limpieza elimino tres NPZ originales de baselines y parte del respaldo experimental sin una copia completa; no se han recuperado. Los checkpoints finales no figuraban en el inventario previo ni entre los archivos borrados. Detalle y limites en docs/RECUPERACION.json. Los archivos unicos se conservaran como respaldo, no se trataran como descartables.

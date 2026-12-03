@@ -38,3 +38,7 @@ Tablas precisas y manifiesto: `results/seleccion/`. Controles históricos y celd
 Notebooks originales ejecutados: [commit previo](https://github.com/pavelinhos/Hackathon-F1-AI/tree/7c82c1932b86c48adb83f204b83c9d64814ea827/train). Inventario de blobs: `docs/LIMPIEZA.json`.
 
 Otra captura del usuario mostraba líder 0.53397 y puesto 8 con 0.51528: brechas de 0.06988 y 0.05119 respecto a F1-AI. No se consultó el leaderboard actual.
+
+## Recuperacion posterior
+
+Los ocho notebooks utiles se restauraron en train/ desde el historial, con sus salidas. Las predicciones NPZ originales eliminadas no se han recuperado; el resumen numerico no las sustituye. Mantener estos notebooks y los respaldos disponibles. Ver RECUPERACION.json.

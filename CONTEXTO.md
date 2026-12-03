@@ -4,7 +4,7 @@
 
 Equipo F1-AI, Hackathon IA PUCP 2026. Usuario hispanohablante, ingeniero de sistemas y analista de datos; pide criterio práctico y honesto y actuación autónoma dentro de lo autorizado. No asumir dominio de meteorología/PyTorch. Distinguir mejoras medidas de hipótesis.
 
-Repositorio: https://github.com/pavelinhos/Hackathon-F1-AI. Único notebook activo: `train/submission_notebook.ipynb`. Los datos, CSV, pesos disponibles y PDFs están en el paquete local completo, no en GitHub. Validar con `python tools/verificar_proyecto.py --modo completo`.
+Repositorio: https://github.com/pavelinhos/Hackathon-F1-AI. Notebook principal: `train/submission_notebook.ipynb`. Los datos, CSV, pesos disponibles y PDFs están en el paquete local completo, no en GitHub. Validar con `python tools/verificar_proyecto.py --modo completo`.
 
 ## Datos y convenciones
 
@@ -72,4 +72,8 @@ Los nuevos checkpoints incluyen firma, normalización y entorno y no guardan opt
 - Mantener 0.46409 como referencia reportada; no ajustar solo al leaderboard.
 - Producto, usuario, propuesta y video pendientes. App original usa interpolación de relleno y no el modelo final.
 - U-Net pequeña, residual GFS, relieve más rico, ConvLSTM, atención y más historia quedaron como ideas; no presentar como implementadas.
-- Los experimentos eliminados de la versión activa siguen en el historial. Los binarios redundantes locales se eliminaron tras conservar tablas y tres pesos disponibles. Ver `docs/LIMPIEZA.json`.
+- Los experimentos se restauraron en la version activa y tambien siguen en el historial. Los binarios redundantes locales se eliminaron tras conservar tablas y tres pesos disponibles. Ver `docs/LIMPIEZA.json`.
+
+## Correccion posterior a la limpieza
+
+El usuario indico que no debian eliminarse archivos necesarios. Se restauraron en train/ ocho notebooks utiles con sus salidas desde el historial; conservarlos como evidencia. La limpieza fue demasiado amplia: tres NPZ originales de baselines y parte del ZIP experimental siguen sin recuperarse. No confundir esa perdida con checkpoints finales: no figuraban en el inventario anterior. Preservar archivos unicos y respaldos. Ver docs/RECUPERACION.json para el estado auditado.
