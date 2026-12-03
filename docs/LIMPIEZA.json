@@ -118,12 +118,6 @@
       "target": "docs/referencias/Hackathon IA PUCP — El reto.pdf",
       "bytes": 2264155,
       "sha256": "d4af6a7ced088571b64ff903aca1108a0a09c649357b4ff3b1a044e47984e3ad"
-    },
-    {
-      "source": "data/submission.csv",
-      "target": "results/submission.csv",
-      "bytes": 29252117,
-      "sha256": "f2782bf269945888f1d9d3949e615a83809b2ad754be68c7a1584864c2ce601f"
     }
   ],
   "official_archive_duplicates_verified": {
@@ -155,5 +149,12 @@
   "retained_note": "Los tres checkpoints disponibles son de seleccion, no de todo train. Se conservan los unicos pesos disponibles.",
   "final_checkpoints_available": false,
   "submission_score_file_link_verified": false,
-  "reason": "Un unico flujo; conservar evidencia pequena; retirar predicciones intermedias y copias de entradas."
+  "reason": "Un unico flujo; conservar evidencia pequena; retirar predicciones intermedias y copias de entradas.",
+  "retained_in_place": [
+    {
+      "path": "data/submission.csv",
+      "sha256": "f2782bf269945888f1d9d3949e615a83809b2ad754be68c7a1584864c2ce601f",
+      "reason": "File open in another application; kept as canonical CSV to avoid duplicate"
+    }
+  ]
 }

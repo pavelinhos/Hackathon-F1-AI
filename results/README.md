@@ -1,6 +1,6 @@
 # Resultados conservados
 
-- submission.csv: CSV local sin reescribir.
+- ../data/submission.csv: CSV local sin reescribir, conservado en su ubicacion original.
 - registro_submission.json: SHA256, tamaño, filas y límites de vinculación con el score reportado.
 - seleccion/: tablas pequeñas y manifiesto del experimento de decoder; no son resultados del entrenamiento con todo train.
 

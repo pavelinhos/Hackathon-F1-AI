@@ -115,8 +115,10 @@ def verify_data(root):
     return {**counts, "instantes_test_puntuados":len(coverage), "filas_submission":rows}
 
 def verify_submission(root):
+    record = json.loads((root / "results/registro_submission.json").read_text(encoding="utf-8"))
+    submission_path = safe_path(root, record["path"])
     with (root / "data/sample_submission.csv").open(newline="", encoding="utf-8") as a, \
-         (root / "results/submission.csv").open(newline="", encoding="utf-8") as b:
+         submission_path.open(newline="", encoding="utf-8") as b:
         template, submission = csv.DictReader(a), csv.DictReader(b)
         if submission.fieldnames != template.fieldnames:
             raise ValueError("Columnas del CSV local incompatibles")

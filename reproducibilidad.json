@@ -24,14 +24,14 @@
     {
       "path": "README.md",
       "group": "codigo",
-      "bytes": 6371,
-      "sha256": "1cb124facbcfd480d708a16a985e6ea8e05d7754b885325e03d3f3b34c32a30f"
+      "bytes": 6382,
+      "sha256": "2304712b17236a61e712993b7e7a40234e8bcaf25ee3f8cbddbf05008bfbb300"
     },
     {
       "path": "CONTEXTO.md",
       "group": "codigo",
-      "bytes": 6869,
-      "sha256": "550bb5de625f6bf5524063cdfc3a61654563b25f91a2d768bfd00c1a459c7a5f"
+      "bytes": 6866,
+      "sha256": "855f7fe36f342c8579681d957bc61d7c9e8d164ef0b242b394dca4fbcd1069ac"
     },
     {
       "path": "docs/EXPERIMENTOS.md",
@@ -48,8 +48,8 @@
     {
       "path": "data/README.md",
       "group": "codigo",
-      "bytes": 405,
-      "sha256": "792c3e31a88bbda99bf048041b31e353a662aed8ca5279bfc83303ec295678e3"
+      "bytes": 594,
+      "sha256": "b773ee65ecf8145bbaf5ee392a669647d1ab9b3f4e67343e9ea8d679c1ee9d1b"
     },
     {
       "path": "models/README.md",
@@ -60,8 +60,8 @@
     {
       "path": "results/README.md",
       "group": "codigo",
-      "bytes": 542,
-      "sha256": "136c3756e134bcbcf37d0611cee1cbf38021c0ccd7885422ba54b01e584d22fa"
+      "bytes": 587,
+      "sha256": "563c7d09d359ee71deaa664d99dfa9e51be9fedba87744b3f882797770fcfde0"
     },
     {
       "path": "requirements.txt",
@@ -102,8 +102,8 @@
     {
       "path": "tools/verificar_proyecto.py",
       "group": "codigo",
-      "bytes": 8423,
-      "sha256": "c02760898813f684a175c919e2581e70856f691fe570f66c5abdf9a85a6f4856"
+      "bytes": 8556,
+      "sha256": "5be3f93e21f6e2b7f64f3607969ab0900cfb67798baeb5629f2c5042ad84bbdf"
     },
     {
       "path": "tools/empaquetar.py",
@@ -144,14 +144,14 @@
     {
       "path": "results/registro_submission.json",
       "group": "codigo",
-      "bytes": 1312,
-      "sha256": "ea7768aabe8d8fe23c6119c7c6eb6a0918faf23494d460a68689ee8f3d29357a"
+      "bytes": 1420,
+      "sha256": "c73ae99afb2ae4186f6bdb1ff88c5575e414aace1b62b6cb1bc5ec8c90ead9f2"
     },
     {
       "path": "docs/LIMPIEZA.json",
       "group": "codigo",
-      "bytes": 6514,
-      "sha256": "56c958081453d0a24db8c8c0155a0e205852fd4304b2d6e617db90c5c3d9c7ea"
+      "bytes": 6568,
+      "sha256": "f9a0dce1565d98dbeb8a2a71239d9953e9a19e0a97f7922f39f5a2ee1abea4f3"
     },
     {
       "path": ".gitattributes",
@@ -184,7 +184,7 @@
       "sha256": "507d20c815b09f253b43696dc611312355672f1552d2b313e940b32f7f0ca6a7"
     },
     {
-      "path": "results/submission.csv",
+      "path": "data/submission.csv",
       "group": "evidencia",
       "bytes": 29252117,
       "sha256": "f2782bf269945888f1d9d3949e615a83809b2ad754be68c7a1584864c2ce601f"

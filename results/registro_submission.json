@@ -1,5 +1,5 @@
 {
-  "path": "results/submission.csv",
+  "path": "data/submission.csv",
   "bytes": 29252117,
   "sha256": "f2782bf269945888f1d9d3949e615a83809b2ad754be68c7a1584864c2ce601f",
   "expected_rows": 646800,
@@ -36,5 +36,6 @@
       "sha256": "49cada8bf96f9fe2f79a956d4f2e322eb23674a29b8ffaa7d5bd71f863bcd1df",
       "stage": "selection_before_20240601"
     }
-  ]
+  ],
+  "retained_in_original_location_reason": "source CSV is open in another application; duplicate copy removed"
 }
