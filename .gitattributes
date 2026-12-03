@@ -1,6 +1,0 @@
-* text=auto eol=lf
-*.csv -text
-*.npz -text
-*.pt -text
-*.pdf -text
-*.zip -text

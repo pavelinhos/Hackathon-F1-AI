@@ -1,9 +1,0 @@
-# Minimos; no es un lock del entorno final original.
-# Nuevas ejecuciones guardan requirements_ejecucion.txt.
-numpy>=1.24
-pandas>=2.0
-matplotlib>=3.7
-torch>=2.1
-ipython>=8.0
-jupyter>=1.0
-requests>=2.31
