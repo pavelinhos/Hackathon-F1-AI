@@ -16,6 +16,49 @@ El factor experimental mejoró el score del 21–25 de junio, pero empeoró el v
 
 [train/submission_notebook.ipynb](train/submission_notebook.ipynb) contiene la ejecución de referencia: CNN con ramas RH/T y U/V, tres semillas y recorte de RH a `[0, 100]` después del ensamble. Sus resultados guardados se conservan.
 
+## T1: gradientes del relieve — experimento pendiente de evaluación
+
+El baseline sigue siendo la entrega vigente. [train/terrain_T1.ipynb](train/terrain_T1.ipynb) implementa T1 como cuaderno autónomo para Colab; [train/terrain_t1.py](train/terrain_t1.py) es su fuente para ejecución local y regeneración. No incorpora altura relativa (T2) ni calibración escalar.
+
+Orden de uso:
+
+1. Ejecutar `submission_notebook.ipynb` con `RUN_TEMPORAL_CHECK=True` y `QUICK=False`, o disponer de su respaldo completo con los seis checkpoints.
+2. Ejecutar `terrain_T1.ipynb`. No es necesario ejecutar `wind_experiments.ipynb`.
+3. Guardar el cuaderno T1 con sus salidas para revisar los resultados. La implementación por sí sola no demuestra mejora.
+
+En Colab, T1 monta Drive si hace falta y lee directamente `/content/drive/MyDrive/hackaton/completo`. Todos sus reportes y modelos propios se guardan en `experimentos_T1/<identificador>` dentro de esa misma carpeta persistente. No realiza extracción interactiva de ZIP ni copia carpetas. Los cuatro datos pueden permanecer en `/content`; `DATA_DIR` y `ARTIFACT_DIR` son configurables.
+
+### Comparación controlada
+
+| Modelo | Inicio | Parte ajustada | Características adicionales |
+| --- | --- | --- | --- |
+| Baseline | Checkpoint archivado | Ninguna | Ninguna |
+| Control | Mismo checkpoint | Solo `dec_wind` | Ninguna |
+| T1 | Mismo checkpoint | Solo `dec_wind` | Gradientes este y norte del DEM |
+
+Los gradientes se calculan desde el DEM oficial en metros sobre metros, usando distancias geográficas y normalización por canal sobre la grilla estática conocida. Se conservan signos y orientación. No se usan etiquetas para construirlos. T1 añade 702 pesos (144,298 parámetros totales; 40,172 entrenables en la rama de viento). Los pesos de los canales nuevos comienzan en cero; sus predicciones iniciales son iguales a las del baseline.
+
+Encoder, mapas estáticos y rama RH/T permanecen congelados. Control y T1 usan las mismas cinco épocas de ajuste, LR fijo `0.0001`, AdamW, batch 32 y el mismo orden de muestras por semilla. La pérdida sigue siendo MSE de anomalías normalizadas de U/V, sin ponderación de extremos. Las predicciones RH/T finales se toman de los NPZ del baseline para conservarlas exactamente. Los checkpoints de control/T1 tienen protocolo y directorio propios; nunca sobrescriben los originales.
+
+La evaluación temporal parte exclusivamente de checkpoints entrenados antes del 16 de junio. T1 debe mejorar el score frente **al baseline y al control** en ambos bloques: 16–23 y 24–30 de junio. También debe reducir el RMSE vectorial desde P90 frente a ambos; no aumentar el RMSE de rapidez ni el valor absoluto del sesgo intenso frente al baseline; y limitar a 1 % el deterioro vectorial no intenso. El P90 se calcula solo con las etiquetas de entrenamiento. Junio ya se consultó durante el desarrollo: estos son criterios operativos, no prueba ciega ni significación estadística.
+
+Si T1 se rechaza, no se genera entrega candidata. Si se acepta, se ajustan tres ramas T1 desde los checkpoints full-train y se genera `submission_T1_candidato.csv` por separado. Esto no sustituye automáticamente el baseline oficial; la transferencia a test queda por comprobar. Se verifican hashes de datos, modelos y predicciones, reconstrucción del baseline y correspondencia de IDs/valores del CSV.
+
+Ejecución desde la raíz del repositorio (NumPy, pandas y PyTorch instalados):
+
+```powershell
+python train/terrain_t1.py --data-dir data --artifacts resultado_final/completo
+```
+
+Después de modificar la fuente, regenerar el cuaderno:
+
+```powershell
+python train/terrain_t1.py --build-notebook
+python -m unittest discover -s tests -v
+```
+
+Las pruebas usan entrenamiento PyTorch real sobre datos/checkpoints sintéticos para verificar congelación, paridad inicial, gradientes, controles temporales y protección del baseline. No constituyen una nueva medición del rendimiento meteorológico real.
+
 ## Experimento de viento — antecedente descartado
 
 Las instrucciones siguientes documentan el procedimiento experimental original. La entrega vigente es el baseline indicado arriba.
