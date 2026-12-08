@@ -1,10 +1,24 @@
 # Hackathon F1 AI — downscaling GFS a WRF
 
+## Decisión vigente: conservar el baseline
+
+La calibración escalar de viento queda **descartada** por decisión del usuario tras la ejecución revisada en el commit `00ec198a584c13e5a636df21966e6c7f18a6caab`. No se incorpora el factor `0.975` a la entrega.
+
+La entrega de referencia es el `submission.csv` producido por `submission_notebook.ipynb`, con recorte de humedad a `[0, 100]` y viento U/V del ensamble original:
+
+- Score temporal: **0.349301596620174**; no es score de Kaggle.
+- SHA256 registrado para el CSV: `bebf27b273627c24956f856e162d005e4c1f8ffba077205328f63162da1104a0`.
+- Archivo generado en Colab: `/content/drive/MyDrive/hackaton/completo/submission.csv`.
+
+El factor experimental mejoró el score del 21–25 de junio, pero empeoró el viento intenso; del 26–30 de junio empeoró tanto el score como el viento intenso. Ambos bloques rechazaron el candidato. Los notebooks, checkpoints y salidas de referencia se conservan; el experimento permanece como antecedente y no define la entrega vigente.
+
 ## Modelo de referencia
 
 [train/submission_notebook.ipynb](train/submission_notebook.ipynb) contiene la ejecución de referencia: CNN con ramas RH/T y U/V, tres semillas y recorte de RH a `[0, 100]` después del ensamble. Sus resultados guardados se conservan.
 
-## Experimento de viento
+## Experimento de viento — antecedente descartado
+
+Las instrucciones siguientes documentan el procedimiento experimental original. La entrega vigente es el baseline indicado arriba.
 
 Abre [train/wind_experiments.ipynb](train/wind_experiments.ipynb) después de ejecutar el notebook de referencia con `RUN_TEMPORAL_CHECK=True`, `QUICK=False`. En Colab puede usarse la misma sesión, o extraer el respaldo `completo.zip` y configurar sus rutas. El nuevo cuaderno es autónomo; no descarga código ni necesita GPU. Requiere NumPy y pandas, además de los cuatro archivos de datos y los archivos producidos por la ejecución de referencia.
 
