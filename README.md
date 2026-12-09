@@ -16,6 +16,42 @@ El factor experimental mejoró el score del 21–25 de junio, pero empeoró el v
 
 [train/submission_notebook.ipynb](train/submission_notebook.ipynb) contiene la ejecución de referencia: CNN con ramas RH/T y U/V, tres semillas y recorte de RH a `[0, 100]` después del ensamble. Sus resultados guardados se conservan.
 
+## Contexto temporal: cinco tiempos y máscara - listo para ejecutar
+
+[train/temporal_context.ipynb](train/temporal_context.ipynb) es un cuaderno autónomo de Colab; su fuente es [train/temporal_context.py](train/temporal_context.py). Compara cuatro variantes desde los mismos checkpoints del baseline:
+
+| Variante | Tiempos GFS | Máscara de disponibilidad | Canales de entrada |
+| --- | --- | --- | ---: |
+| control | `[t-2,t-1,t]` | No | 14 |
+| mask | `[t-2,t-1,t]` | Dos horas históricas | 16 |
+| history | `[t-6,t-3,t-2,t-1,t]` | No | 22 |
+| history_mask | `[t-6,t-3,t-2,t-1,t]` | Cuatro horas históricas | 26 |
+
+Las horas se buscan por timestamp exacto, nunca por posición de fila. Una hora ausente se rellena con el campo actual y su máscara vale cero; una disponible vale uno. Los dos canales horarios se conservan y las máscaras no se normalizan. Los canales nuevos se inicializan con pesos cero, copiando los pesos originales a sus lags correspondientes. Se comprueba que cada variante reproduzca inicialmente las predicciones del baseline.
+
+A diferencia de T1/T2, se ajusta **toda la red**, incluyendo encoder y ambas ramas: los tiempos nuevos entrarían inutilizados si se congelara el encoder. Las cuatro variantes reciben cinco épocas, LR fijo `0.0001`, AdamW, batch 32, semillas 0/1/2 y el mismo orden de muestras. Se mantienen las normalizaciones del checkpoint y MSE de anomalías normalizadas RH/T/U/V. Solo se entrenan fechas anteriores al 16 de junio en el experimento temporal. El control también recibe ese entrenamiento, para separar su efecto del aporte de las nuevas entradas.
+
+El candidato primario, fijado antes de ejecutar, es **history_mask**. Debe superar al baseline, al control y a mask al menos `0.0001` de score en cada bloque (16-23 y 24-30 de junio), no empeorar RMSE de U/V frente a esos tres y reducir su RMSE vectorial intenso. Frente al baseline, no debe empeorar RMSE de rapidez ni magnitud del sesgo intenso; el deterioro máximo de RH, temperatura y viento no intenso es 1 %. history sin máscara es una ablación diagnóstica y no se elige como sustituto mirando estos bloques. Junio ya fue consultado; estos criterios no son significación estadística ni prueba ciega.
+
+Se reportan ventanas completas/incompletas y primeras seis horas del día UTC. Además se simulan por separado un reinicio diario sin caché y huecos diarios de 09:00 a 11:00 UTC: no son metadatos de descargas reales ni se usan para seleccionar el modelo. La ventana ampliada deja 70/2935 ventanas de entrenamiento incompletas, 12/792 de test y 4/264 de entrega; en la validación actual solo hay dos timestamps incompletos. Las pruebas sintéticas complementan esa evidencia escasa.
+
+**Ejecución:** disponer de los cuatro datos oficiales y de la carpeta `completo` del baseline con manifiesto, predicciones y seis checkpoints; ejecutar `temporal_context.ipynb` de arriba abajo. No requiere ejecutar calibración, T1 ni T2, ni volver a entrenar el baseline si sus archivos ya existen. GPU recomendada: son doce ajustes temporales de la red completa y hasta tres ajustes finales adicionales.
+
+La configuración predeterminada deja `operational_history_verified=False`. El experimento evalúa y guarda resultados aunque la disponibilidad operativa siga pendiente. Los NPZ no contienen `issue_time/model_run`: antes de habilitar esa opción debe verificarse en la app el buffer de seis horas, el momento de disponibilidad de cada campo, la política de corridas GFS y el manejo idéntico de máscaras, reinicios y huecos. Documentar esa evidencia en `operational_evidence` y revisar los diagnósticos. Pasar las métricas por sí solo no habilita entrenamiento final ni exportación.
+
+Los resultados se guardan directamente en `ARTIFACT_DIR/experimentos_temporales/<id>`: `resultado_temporal.json`, protocolo y hashes, CSV global/bloques/historia, predicciones por semilla, máscaras de disponibilidad, ensambles y checkpoints. Cambiar únicamente la evidencia operativa o habilitar la exportación reutiliza los checkpoints temporales compatibles. Si pasa los criterios y existe evidencia operativa, se puede generar `submission_temporal_candidato.csv` por separado. **El baseline sigue como entrega oficial y sus archivos se verifican por hash al terminar.** Guardar el notebook ejecutado con sus salidas para evaluar la mejora real; las pruebas de implementación no la demuestran.
+
+```powershell
+python train/temporal_context.py --data-dir data --artifacts resultado_final/completo
+```
+
+Para regenerar el cuaderno y verificar la implementación:
+
+```powershell
+python train/temporal_context.py --build-notebook
+python -m unittest discover -s tests -v
+```
+
 ## T2: altura relativa del relieve — pendiente de evaluación
 
 El baseline permanece como entrega oficial. [train/terrain_T2.ipynb](train/terrain_T2.ipynb) es el nuevo cuaderno autónomo de Colab; [train/terrain_t2.py](train/terrain_t2.py) es su fuente. T2 añade a los gradientes este/norte la altura respecto del entorno: DEM menos la media de una ventana **5x5**, incluyendo el píxel central y usando borde reflectante. En esta grilla equivale aproximadamente a un entorno de 15x15 km. No se utilizan etiquetas para derivar ni normalizar estas variables estáticas.
