@@ -16,6 +16,35 @@ El factor experimental mejoró el score del 21–25 de junio, pero empeoró el v
 
 [train/submission_notebook.ipynb](train/submission_notebook.ipynb) contiene la ejecución de referencia: CNN con ramas RH/T y U/V, tres semillas y recorte de RH a `[0, 100]` después del ensamble. Sus resultados guardados se conservan.
 
+## Ensamble baseline + decoder compartido - listo para ejecutar
+
+[train/shared_ensemble.ipynb](train/shared_ensemble.ipynb) es el cuaderno autónomo para probar una mezcla fija **50/50 entre familias**. Su fuente es [train/shared_ensemble.py](train/shared_ensemble.py). El baseline sigue como entrega oficial.
+
+| Familia | Modelos | Decoder | Peso de familia |
+| --- | --- | --- | ---: |
+| Baseline archivado | Semillas 0, 1, 2 | Dos ramas `73→39→39→2` | 50 % |
+| Shared nuevo | Semillas 0, 1, 2 | Una rama `73→64→64→4` | 50 % |
+
+Cada familia promedia sus tres semillas con peso `1/3`; la mezcla equivale a seis modelos con peso `1/6`. Se mezclan RH/T/U/V en unidades físicas **antes del recorte de RH** y se redondea únicamente al exportar. No se ajustan pesos, épocas ni variables con estos bloques o con el leaderboard.
+
+Shared reproduce la arquitectura histórica de 143956 parámetros (baseline: 143596), recuperada del blob `ab44323c993aeb80fac5fb4f6cae345d4ed79384`. Sus épocas se fijan en **21, 23 y 22** para semillas 0/1/2, según la selección histórica del 1–15 de junio. Las épocas del baseline separado son 23/21/22. Los nuevos shared se entrenan desde cero: las predicciones antiguas de selección no se usan como validación del 16–30 de junio ni se intenta cargar un checkpoint split en el decoder shared.
+
+Se mantienen ventanas `[t-2,t-1,t]`, relleno con el campo actual cuando falta historia, encoder de 64, DEM y ocho mapas estáticos aprendidos, MSE de anomalías normalizadas sin ponderar, AdamW con LR máximo `0.002`, weight decay `0.0001` y batch 32. OneCycle conserva su horizonte de **25 épocas** aunque cada semilla termine antes. Se toman las normalizaciones del checkpoint baseline de la misma etapa, validado por protocolo, fechas y hashes; en validación solo se entrena antes del 16 de junio. Antes de cada entrenamiento se comprueba que el checkpoint oficial reproduzca sus predicciones guardadas.
+
+El reporte compara baseline, shared y mezcla, globalmente, por bloque y por día. La mezcla debe mejorar el score del baseline al menos `0.0001` en **ambos bloques** (16–23 y 24–30 de junio), no empeorar RMSE de U/V y reducir el RMSE vectorial intenso, sin empeorar rapidez ni magnitud del sesgo intenso. El deterioro máximo de RH/T y viento no intenso es 1 %. El score individual de shared es diagnóstico: puede ser menor y aun así aportar a la mezcla. Junio ya fue consultado y no constituye prueba ciega ni significación estadística.
+
+`diversidad_errores.csv` incluye correlación de residuos, producto cruzado de errores incluyendo sesgo, desacuerdo entre familias y descomposición exacta del MSE antes del recorte RH. Estos diagnósticos explican complementariedad; no seleccionan pesos. Los resultados de la mezcla se miden directamente, no se deducen promediando scores individuales.
+
+**Ejecución:** con los cuatro datos oficiales y la carpeta `completo` del baseline (manifiesto, NPZ y seis checkpoints), ejecutar `shared_ensemble.ipynb` de arriba abajo, preferiblemente con GPU. No necesita calibración, T1, T2 ni `temporal_context.ipynb`. Se entrenan tres shared temporales; si la mezcla pasa los criterios, se entrenan tres shared full-train adicionales y se exporta `submission_ensamble_compartido_candidato.csv` por separado. La inferencia candidata utiliza seis modelos en lugar de tres, con las mismas entradas históricas del baseline.
+
+Los archivos nuevos se guardan directamente en `ARTIFACT_DIR/experimentos_ensamble_compartido/<id>`: `resultado_ensamble.json`, protocolo, checkpoints y pérdidas, NPZ por semilla, ensambles sin recorte y con recorte, geografía y CSV global/bloques/días/diversidad. Los checkpoints compatibles permiten reanudar. Datos, modelos, predicciones y CSV oficiales se verifican por hash al terminar y no se sobrescriben. Guardar el notebook ejecutado con sus salidas para evaluar la mejora real; las pruebas de implementación no la demuestran.
+
+```powershell
+python train/shared_ensemble.py --data-dir data --artifacts resultado_final/completo
+python train/shared_ensemble.py --build-notebook
+python -m unittest discover -s tests -v
+```
+
 ## Contexto temporal: cinco tiempos y máscara - listo para ejecutar
 
 [train/temporal_context.ipynb](train/temporal_context.ipynb) es un cuaderno autónomo de Colab; su fuente es [train/temporal_context.py](train/temporal_context.py). Compara cuatro variantes desde los mismos checkpoints del baseline:
