@@ -1,6 +1,6 @@
 # Hackathon F1 AI — downscaling GFS a WRF
 
-## Decisión vigente: conservar el baseline
+## Decisión vigente: baseline como entrega oficial
 
 La calibración escalar de viento queda **descartada** por decisión del usuario tras la ejecución revisada en el commit `00ec198a584c13e5a636df21966e6c7f18a6caab`. No se incorpora el factor `0.975` a la entrega.
 
@@ -16,7 +16,21 @@ El factor experimental mejoró el score del 21–25 de junio, pero empeoró el v
 
 [train/submission_notebook.ipynb](train/submission_notebook.ipynb) contiene la ejecución de referencia: CNN con ramas RH/T y U/V, tres semillas y recorte de RH a `[0, 100]` después del ensamble. Sus resultados guardados se conservan.
 
-## T1: gradientes del relieve — experimento pendiente de evaluación
+## T1: gradientes del relieve — evaluado y no adoptado
+
+### Resultado de T1 y decisión
+
+La ejecución de T1 se conserva en el commit `ad02c67dc8530679cfe87fbc5ec38948ae25bfde`. La decisión del usuario es **mantener el baseline como entrega oficial**, sin incorporar T1 ni el control con entrenamiento adicional.
+
+| Modelo | Score temporal global | Estado para la entrega |
+| --- | ---: | --- |
+| Baseline con recorte RH | 0.349301596620174 | **Oficial** |
+| Control: ajuste de rama de viento sin gradientes | 0.3502362278145872 | Experimental; no adoptado |
+| T1: ajuste con gradientes este/norte | 0.35025081670497915 | No adoptado |
+
+T1 mejoró ligeramente el baseline, pero solo superó al control en `0.000014588890392` de score global. En los dos bloques su ganancia frente al control quedó por debajo del mínimo prefijado de `0.0001`. Las comprobaciones de viento intenso y no intenso sí pasaron: el rechazo se debió a una mejora adicional insuficiente, no a un deterioro general. El resultado fue `accepted=false`, `submission_status=rejected_no_export`; no se generó una entrega candidata T1.
+
+Los resultados y los checkpoints experimentales se conservan como antecedentes. La entrega sigue siendo el archivo y SHA256 indicados arriba. Las instrucciones siguientes documentan cómo se realizó T1; no cambian la decisión vigente.
 
 El baseline sigue siendo la entrega vigente. [train/terrain_T1.ipynb](train/terrain_T1.ipynb) implementa T1 como cuaderno autónomo para Colab; [train/terrain_t1.py](train/terrain_t1.py) es su fuente para ejecución local y regeneración. No incorpora altura relativa (T2) ni calibración escalar.
 
