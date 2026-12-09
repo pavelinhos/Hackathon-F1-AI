@@ -16,6 +16,40 @@ El factor experimental mejoró el score del 21–25 de junio, pero empeoró el v
 
 [train/submission_notebook.ipynb](train/submission_notebook.ipynb) contiene la ejecución de referencia: CNN con ramas RH/T y U/V, tres semillas y recorte de RH a `[0, 100]` después del ensamble. Sus resultados guardados se conservan.
 
+## T2: altura relativa del relieve — pendiente de evaluación
+
+El baseline permanece como entrega oficial. [train/terrain_T2.ipynb](train/terrain_T2.ipynb) es el nuevo cuaderno autónomo de Colab; [train/terrain_t2.py](train/terrain_t2.py) es su fuente. T2 añade a los gradientes este/norte la altura respecto del entorno: DEM menos la media de una ventana **5x5**, incluyendo el píxel central y usando borde reflectante. En esta grilla equivale aproximadamente a un entorno de 15x15 km. No se utilizan etiquetas para derivar ni normalizar estas variables estáticas.
+
+La comparación incluye cuatro resultados:
+
+| Modelo | Variables adicionales | Ajuste nuevo |
+| --- | --- | --- |
+| Baseline archivado | Ninguna | Ninguno |
+| Control pareado | Ninguna | Cinco épocas de `dec_wind` |
+| T1 pareado | Dos gradientes | Cinco épocas de `dec_wind` |
+| T2 | Dos gradientes y altura relativa | Cinco épocas de `dec_wind` |
+
+Las tres variantes ajustadas parten de los mismos checkpoints, con encoder, mapas estáticos y RH/T congelados, pesos nuevos inicialmente en cero, LR fijo `0.0001`, AdamW, batch 32 y el mismo orden de muestras por semilla. T2 tiene **144,649 parámetros totales y 40,523 entrenables**. Se reconstruyen control y T1 dentro de esta ejecución para aislar el aporte de la altura relativa bajo el mismo presupuesto. No se incorporan calibración escalar ni ponderación de extremos.
+
+Ejecutar `terrain_T2.ipynb` cuando estén disponibles los cuatro datos y la carpeta `completo` del baseline con sus seis checkpoints. **No es necesario ejecutar previamente `wind_experiments.ipynb` ni `terrain_T1.ipynb`.** Si los archivos del baseline ya existen, tampoco es necesario volver a entrenarlo. El cuaderno lee directamente la carpeta persistente de Drive y guarda sus resultados en `ARTIFACT_DIR/experimentos_T2/<identificador>`.
+
+T2 debe mejorar el score frente al baseline, al control y a T1 al menos `0.0001` en cada bloque (16–23 y 24–30 de junio), reducir el RMSE vectorial intenso frente a los tres, no empeorar rapidez ni sesgo intenso frente al baseline y limitar a 1 % el deterioro vectorial no intenso. Los criterios son operativos: junio ya se consultó y no constituye prueba ciega. Si falla, se conserva el baseline. Si pasa, se ajustan tres ramas T2 desde los checkpoints full-train y se genera `submission_T2_candidato.csv` por separado; no se cambia automáticamente la entrega oficial.
+
+Los reportes incluyen comparación global, bloques temporales, elevación, pendiente y posición respecto de la altura media del entorno. Los hashes de datos, checkpoints, código ejecutado y normalización se conservan; se verifican la paridad inicial, las partes congeladas y los IDs/valores de cualquier CSV candidato.
+
+```powershell
+python train/terrain_t2.py --data-dir data --artifacts resultado_final/completo
+```
+
+Después de modificar la fuente:
+
+```powershell
+python train/terrain_t2.py --build-notebook
+python -m unittest discover -s tests -v
+```
+
+La implementación y sus pruebas no son una medición del modelo meteorológico real. Guardar el cuaderno ejecutado con sus salidas permitirá evaluar el resultado de T2.
+
 ## T1: gradientes del relieve — evaluado y no adoptado
 
 ### Resultado de T1 y decisión
